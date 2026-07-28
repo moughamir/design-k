@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chantik - Deklarer Mochkil</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Chivo:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f45d2f",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#0A0A0B",
+                        "surface": "#18181C",
+                        "muted": "#73737A",
+                        "accent": "#E4FF00",
+                        "danger": "#FF2323",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Chivo", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0", "lg": "0", "xl": "0", "full": "0"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Chivo', sans-serif;
+            background-color: #0A0A0B;
+            color: #F9F9FA;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        h1, h2, h3, h4, h5, h6, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Brutalist Styles */
+        .brutalist-border {
+            border: 2px solid #333333;
+        }
+        .brutalist-border-primary {
+            border: 2px solid var(--color-primary);
+        }
+        .brutalist-shadow-primary {
+            box-shadow: 4px 4px 0px 0px #f45d2f;
+        }
+        .brutalist-shadow-accent {
+            box-shadow: 4px 4px 0px 0px #E4FF00;
+        }
+        .brutalist-shadow-danger {
+            box-shadow: 4px 4px 0px 0px #FF2323;
+        }
+        
+        /* PTT Button Animation */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(228, 255, 0, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(228, 255, 0, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(228, 255, 0, 0); }
+        }
+        .recording-active {
+            background-color: #E4FF00 !important;
+            color: #0A0A0B !important;
+            animation: pulse-ring 1.5s infinite;
+        }
+        
+        .no-select {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Enforce Zero Radius */
+        * {
+            border-radius: 0 !important;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-dark text-white">
+<!-- Header Section -->
+<header class="flex items-center justify-between bg-background-dark p-6 border-b-2 border-[#333333] h-[80px] shrink-0">
+<h1 class="font-display font-bold text-2xl tracking-widest text-danger uppercase m-0 leading-none">DEKLARER MOCHKIL</h1>
+<button aria-label="Close" class="w-16 h-16 bg-transparent text-white flex items-center justify-center hover:bg-surface active:bg-muted transition-colors">
+<span class="material-symbols-outlined text-[32px]">close</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col p-4 gap-6 overflow-y-auto pb-[120px]">
+<!-- Category Grid -->
+<section class="flex flex-col gap-2">
+<h2 class="font-body font-bold text-sm text-muted uppercase tracking-wider mb-2">Ekhtar No3 l'Mochkil</h2>
+<div class="grid grid-cols-2 gap-4">
+<button class="category-btn bg-surface border-2 border-[#333333] h-20 font-display font-bold text-lg uppercase tracking-wide flex items-center justify-center transition-all active:translate-y-1 active:translate-x-1 hover:border-primary">
+                    SLA3
+                </button>
+<button class="category-btn bg-surface border-2 border-[#333333] h-20 font-display font-bold text-lg uppercase tracking-wide flex items-center justify-center transition-all active:translate-y-1 active:translate-x-1 hover:border-primary">
+                    SALAMA
+                </button>
+<button class="category-btn bg-surface border-2 border-[#333333] h-20 font-display font-bold text-lg uppercase tracking-wide flex items-center justify-center transition-all active:translate-y-1 active:translate-x-1 hover:border-primary">
+                    L'JAW
+                </button>
+<button class="category-btn bg-surface border-2 border-[#333333] h-20 font-display font-bold text-lg uppercase tracking-wide flex items-center justify-center transition-all active:translate-y-1 active:translate-x-1 hover:border-primary">
+                    KHRA
+                </button>
+</div>
+</section>
+<!-- Camera Area -->
+<section class="mt-2">
+<button class="w-full h-[120px] bg-surface border-2 border-dashed border-primary flex flex-col items-center justify-center gap-2 hover:bg-[#1f1a18] transition-colors group active:translate-y-1">
+<span class="material-symbols-outlined text-[48px] text-primary group-hover:scale-110 transition-transform">photo_camera</span>
+<span class="font-display font-bold text-lg text-primary uppercase tracking-wider">SWER</span>
+</button>
+</section>
+<!-- PTT Voice Area -->
+<section class="flex-1 flex flex-col items-center justify-center py-8 min-h-[200px]">
+<div class="relative flex items-center justify-center">
+<!-- Decorative concentric squares for depth (Brutalist style) -->
+<div class="absolute inset-0 border border-[#333333] opacity-20 scale-[1.5]"></div>
+<div class="absolute inset-0 border border-[#333333] opacity-40 scale-[1.2]"></div>
+<button class="w-[140px] h-[140px] bg-primary flex flex-col items-center justify-center gap-2 text-background-dark brutalist-shadow-primary transition-all active:translate-y-1 active:translate-x-1 active:shadow-none no-select z-10" id="ptt-btn">
+<span class="material-symbols-outlined text-[48px] pointer-events-none" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="font-display font-bold text-sm uppercase tracking-wider pointer-events-none text-center px-2 leading-tight" id="ptt-label">WTE BACH T'SAJEL</span>
+</button>
+<!-- Hidden Timer/Waveform visualizer placeholder -->
+<div class="absolute top-[-40px] hidden flex-col items-center pointer-events-none z-20" id="recording-visuals">
+<span class="font-display font-bold text-xl text-accent bg-background-dark px-3 py-1 border-2 border-accent mb-2" id="timer-display">00:00</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Footer Action -->
+<footer class="fixed bottom-0 left-0 w-full bg-background-dark p-4 border-t-2 border-[#333333] z-50">
+<button class="w-full h-24 bg-danger text-white font-display font-bold text-2xl uppercase tracking-widest brutalist-shadow-danger active:translate-y-1 active:translate-x-1 active:shadow-none transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined text-[32px] font-bold">warning</span>
+            SIFET L'BUREAU
+        </button>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Category Selection Logic
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset all
+                    categoryBtns.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-background-dark', 'brutalist-shadow-primary');
+                        b.classList.add('bg-surface', 'text-white');
+                    });
+                    // Set active
+                    btn.classList.remove('bg-surface', 'text-white');
+                    btn.classList.add('bg-primary', 'text-background-dark', 'brutalist-shadow-primary');
+                });
+            });
+
+            // PTT Logic
+            const pttBtn = document.getElementById('ptt-btn');
+            const pttLabel = document.getElementById('ptt-label');
+            const recordingVisuals = document.getElementById('recording-visuals');
+            const timerDisplay = document.getElementById('timer-display');
+            
+            let recordInterval;
+            let seconds = 0;
+            let isRecording = false;
+
+            const startRecording = (e) => {
+                if (e.type === 'touchstart') e.preventDefault(); 
+                isRecording = true;
+                
+                // Visual updates
+                pttBtn.classList.remove('bg-primary', 'brutalist-shadow-primary');
+                pttBtn.classList.add('recording-active');
+                pttLabel.textContent = "KANSJL...";
+                recordingVisuals.classList.remove('hidden');
+                recordingVisuals.classList.add('flex');
+                
+                if (navigator.vibrate) navigator.vibrate(50);
+                
+                seconds = 0;
+                timerDisplay.textContent = "00:00";
+                recordInterval = setInterval(() => {
+                    seconds++;
+                    const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+                    const s = (seconds % 60).toString().padStart(2, '0');
+                    timerDisplay.textContent = `${m}:${s}`;
+                }, 1000);
+            };
+
+            const stopRecording = (e) => {
+                if (!isRecording) return;
+                if (e.type === 'touchend') e.preventDefault();
+                isRecording = false;
+                
+                clearInterval(recordInterval);
+                
+                // Visual updates
+                pttBtn.classList.remove('recording-active');
+                pttBtn.classList.add('bg-primary', 'brutalist-shadow-primary');
+                
+                const finalTime = timerDisplay.textContent;
+                pttLabel.textContent = `TSAJEL (${finalTime})`;
+                recordingVisuals.classList.add('hidden');
+                recordingVisuals.classList.remove('flex');
+                
+                if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
+                
+                setTimeout(() => {
+                    if(!isRecording) {
+                        pttLabel.textContent = "WTE BACH T'SAJEL";
+                    }
+                }, 3000);
+            };
+
+            pttBtn.addEventListener('mousedown', startRecording);
+            window.addEventListener('mouseup', stopRecording);
+            pttBtn.addEventListener('touchstart', startRecording, {passive: false});
+            window.addEventListener('touchend', stopRecording, {passive: false});
+            window.addEventListener('touchcancel', stopRecording);
+        });
+    </script>
+</body></html>

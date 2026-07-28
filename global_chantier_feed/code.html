@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Chantier Feed - Chantik</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#f45d2f",
+          "background-light": "#f8f6f5",
+          "background-dark": "#221410",
+        },
+        fontFamily: {
+          "display": ["Space Grotesk", "sans-serif"]
+        },
+        borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Chivo:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+  body {
+    background-color: #0A0A0B;
+    color: #F9F9FA;
+    font-family: 'Chivo', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .surface-card {
+    background-color: #18181C;
+    border: 2px solid #333333;
+  }
+  .brutal-shadow {
+    box-shadow: 4px 4px 0px 0px var(--tw-shadow-color);
+  }
+  .brutal-shadow:active {
+    box-shadow: 0px 0px 0px 0px var(--tw-shadow-color);
+    transform: translate(4px, 4px);
+  }
+  /* Pulse animation for active voice note */
+  @keyframes waveform-pulse {
+    0%, 100% { transform: scaleY(0.5); }
+    50% { transform: scaleY(1); }
+  }
+  .waveform-bar.active {
+    animation: waveform-pulse 0.5s infinite alternate;
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- Error Banner (Hidden by default, shown for demonstration) -->
+<!-- <div class="bg-[#E4FF00] text-[#0A0A0B] p-4 text-center font-display font-bold uppercase tracking-widest text-lg z-50 relative border-b-2 border-[#0A0A0B]">OFFLINE. CHECK CONNECTION.</div> -->
+<!-- Sticky Header (Shared Component context, but modified for Brutalist styling) -->
+<header class="sticky top-0 z-40 bg-[#0A0A0B] border-b-2 border-[#333333] h-20 flex items-center justify-center px-4 shadow-md">
+<h1 class="text-[#F9F9FA] text-2xl font-bold font-display uppercase tracking-widest truncate">RESIDENCE AL ANBAR</h1>
+</header>
+<!-- Feed Container -->
+<main class="flex flex-col gap-6 p-4">
+<!-- Feed Card: Voice Note -->
+<article class="surface-card rounded-sm flex flex-col">
+<!-- Card Header -->
+<div class="flex items-center gap-4 p-4 border-b-2 border-[#333333]">
+<img alt="Avatar" class="w-12 h-12 rounded-sm object-cover bg-gray-800" data-alt="Close up profile picture of a rugged Moroccan construction worker wearing a bright yellow hard hat and safety glasses, high contrast lighting, gritty realistic texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw4DCO1X7zso7zZ8a3orq0e1zLTaNxk4E86t4ev3NaYzvxCZuClon8FL4-hTbWqgDV9SFGwWHrkoQJgc3ESFFYJTI_AurwNJOB_OFF3hD4_gXXBaQilpCwr1FT31IYQTX4utBwv_EmtV2mvYb9oZ-itQBAURdluoI8NU4MWgk6yk5VTdmNf59dbwitOS65u4l29wVi5S6FreCNT2tdwdntQ0ZnSgPKkhisxutG-hRP64KpjFPU3MFe"/>
+<div class="flex-1">
+<h2 class="font-display font-bold text-lg text-[#F9F9FA] uppercase leading-none">Youssef T.</h2>
+<p class="text-[#73737A] text-sm font-bold uppercase mt-1">10 MINS AGO</p>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl">mic</span>
+</div>
+<!-- Voice Note Body -->
+<div class="p-6 flex items-center gap-6 bg-[#18181C]">
+<!-- Play Button -->
+<button aria-label="Play Voice Note" class="w-16 h-16 bg-primary flex items-center justify-center rounded-sm brutal-shadow shadow-primary transition-transform flex-shrink-0" onclick="togglePlay(this)">
+<span class="material-symbols-outlined text-[#0A0A0B] text-4xl play-icon" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<!-- Waveform Visualization (Static/Interactive) -->
+<div class="flex-1 h-16 flex items-center gap-1 overflow-hidden" id="waveform-container">
+<!-- Bars generated via JS for effect -->
+<div class="w-2 bg-[#73737A] h-4 rounded-sm waveform-bar"></div>
+<div class="w-2 bg-[#73737A] h-8 rounded-sm waveform-bar"></div>
+<div class="w-2 bg-[#73737A] h-12 rounded-sm waveform-bar"></div>
+<div class="w-2 bg-[#73737A] h-6 rounded-sm waveform-bar"></div>
+<div class="w-2 bg-[#73737A] h-10 rounded-sm waveform-bar"></div>
+<div class="w-2 bg-[#73737A] h-14 rounded-sm waveform-bar"></div>
+<div class="w-2 bg-[#73737A] h-8 rounded-sm waveform-bar"></div>
+<div class="w-2 bg-[#73737A] h-4 rounded-sm waveform-bar"></div>
+</div>
+<!-- Duration -->
+<span class="text-[#F9F9FA] font-display font-bold text-lg">0:12</span>
+</div>
+<!-- Caption -->
+<div class="p-4 border-t-2 border-[#333333]">
+<p class="text-[18px] text-[#F9F9FA]">Material delivery arrived at Gate B. Unloading now.</p>
+</div>
+</article>
+<!-- Feed Card: Photo -->
+<article class="surface-card rounded-sm flex flex-col">
+<!-- Card Header -->
+<div class="flex items-center gap-4 p-4 border-b-2 border-[#333333]">
+<div class="w-12 h-12 bg-primary rounded-sm flex items-center justify-center font-display font-bold text-xl text-[#0A0A0B]">AM</div>
+<div class="flex-1">
+<h2 class="font-display font-bold text-lg text-[#F9F9FA] uppercase leading-none">Amine M.</h2>
+<p class="text-[#73737A] text-sm font-bold uppercase mt-1">45 MINS AGO</p>
+</div>
+</div>
+<!-- Photo Body -->
+<div class="w-full aspect-[4/3] bg-gray-900 border-b-2 border-[#333333] relative">
+<img alt="Site Photo" class="w-full h-full object-cover" data-alt="A wide angle shot of a messy construction site focusing on a pile of rebar and scattered concrete blocks under harsh, bright midday sunlight, casting sharp dark shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB52RHQkCJXudXLmHp8CWhxf8oYkL6TOCqbH9SiPtiRIvFkEwq-vztWDDk8GeiX5w5q0DHH_BMtp6YqEw5PVfcvAmwYvc46GcE1snpKpPCCNoEzY0yIAmXxciz0VsYSbVtiicca4BasK7Lasq-jmiCIrLm4m6PbPo6Nb4oR6Lj4tM2P-ato5c0qjoXXXjJfC2rPzQHy99pvgvDeotK9Q9RePLSi7QVoedkeGX8YEp-jxiPBUnyIW9AC"/>
+</div>
+<!-- Caption -->
+<div class="p-4">
+<p class="text-[18px] text-[#F9F9FA]">Rebar staging area cleared. Ready for the concrete pour tomorrow morning.</p>
+</div>
+</article>
+<!-- Loading State Example (Commented out usually, included for completeness) -->
+<!--
+    <div class="flex flex-col items-center justify-center py-12 gap-4">
+      <div class="w-16 h-16 bg-primary animate-pulse rounded-sm"></div>
+      <p class="font-display font-bold text-[#73737A] tracking-widest">SYNCING...</p>
+    </div>
+    -->
+<!-- Empty State Example -->
+<!--
+    <div class="flex flex-col items-center justify-center py-20 gap-4">
+      <p class="text-[#73737A] text-lg font-bold font-display tracking-widest text-center">NO UPDATES YET.<br>GET TO WORK.</p>
+    </div>
+    -->
+</main>
+<!-- Sticky Mochkil FAB -->
+<button aria-label="Report Mochkil" class="fixed bottom-6 right-6 w-20 h-20 bg-[#FF2323] rounded-sm flex items-center justify-center z-50 brutal-shadow shadow-[#FF2323] transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[#F9F9FA] text-5xl font-bold" style="font-variation-settings: 'wght' 700;">priority_high</span>
+</button>
+<script>
+    function togglePlay(btn) {
+      const icon = btn.querySelector('.play-icon');
+      const bars = btn.parentElement.querySelectorAll('.waveform-bar');
+      
+      if (icon.textContent === 'play_arrow') {
+        icon.textContent = 'pause';
+        btn.classList.replace('bg-primary', 'bg-[#E4FF00]');
+        btn.classList.replace('shadow-primary', 'shadow-[#E4FF00]');
+        bars.forEach(bar => {
+          bar.classList.replace('bg-[#73737A]', 'bg-[#E4FF00]');
+          bar.classList.add('active');
+          // Randomize animation delay for realistic look
+          bar.style.animationDelay = `${Math.random() * 0.5}s`;
+        });
+      } else {
+        icon.textContent = 'play_arrow';
+        btn.classList.replace('bg-[#E4FF00]', 'bg-primary');
+        btn.classList.replace('shadow-[#E4FF00]', 'shadow-primary');
+        bars.forEach(bar => {
+          bar.classList.replace('bg-[#E4FF00]', 'bg-[#73737A]');
+          bar.classList.remove('active');
+        });
+      }
+    }
+  </script>
+</body></html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chantier Chat Room - Chantik</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=Chivo:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#FF5722",
+          "background-light": "#0A0A0B",
+          "background-dark": "#0A0A0B",
+          "surface": "#18181C",
+          "text-main": "#F9F9FA",
+          "muted": "#73737A",
+          "accent": "#E4FF00",
+          "danger": "#FF2323"
+        },
+        fontFamily: {
+          "display": ["Space Grotesk", "sans-serif"],
+          "body": ["Chivo", "sans-serif"]
+        },
+        borderRadius: {
+          "DEFAULT": "0px",
+          "sm": "0px",
+          "md": "0px",
+          "lg": "0px",
+          "xl": "0px",
+          "2xl": "0px",
+          "3xl": "0px",
+          "full": "0px"
+        },
+        boxShadow: {
+          'brutal': '4px 4px 0px 0px rgba(255, 87, 34, 1)',
+          'brutal-accent': '4px 4px 0px 0px rgba(228, 255, 0, 1)'
+        }
+      },
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: theme('colors.background-dark');
+    color: theme('colors.text-main');
+    font-family: theme('fontFamily.body');
+  }
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: theme('fontFamily.display');
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .brutal-border {
+    border: 2px solid theme('colors.muted');
+  }
+  .brutal-border-primary {
+    border: 2px solid theme('colors.primary');
+  }
+  .brutal-border-accent {
+    border: 2px solid theme('colors.accent');
+  }
+  
+  /* Hide scrollbar for clean brutalist look */
+  ::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+  }
+  
+  /* Pulse animation for PTT */
+  @keyframes brutalPulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(228, 255, 0, 0.7); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(228, 255, 0, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(228, 255, 0, 0); }
+  }
+  .animate-brutal-pulse {
+    animation: brutalPulse 1.5s infinite;
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen bg-background-dark text-text-main overflow-hidden select-none">
+<!-- App Shell TopNav (Not shared nav as this is a focused view, using minimal back) -->
+<header class="flex items-center h-20 bg-background-dark border-b-2 border-[#333333] px-4 shrink-0 z-10 sticky top-0">
+<button aria-label="Go Back" class="flex items-center justify-center w-16 h-16 bg-surface border-2 border-muted hover:border-primary transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-3xl text-text-main" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="flex-1 text-center text-2xl font-display font-bold truncate px-4">CHANTIER CHAT</h1>
+<!-- Empty placeholder to balance header -->
+<div class="w-16 h-16"></div>
+</header>
+<!-- Chat Messages Area -->
+<main class="flex-1 overflow-y-auto p-4 flex flex-col gap-6 pb-36">
+<!-- HQ Message (Left aligned) -->
+<div class="flex flex-col items-start max-w-[85%]">
+<span class="text-muted text-sm font-bold uppercase mb-1">HQ - 08:30 AM</span>
+<div class="bg-surface border-l-4 border-accent p-4 shadow-brutal-accent">
+<p class="text-lg">Status on the north wall pour? Cement trucks are en route.</p>
+</div>
+</div>
+<!-- Team Lead Message (Right aligned) -->
+<div class="flex flex-col items-end self-end max-w-[85%]">
+<span class="text-muted text-sm font-bold uppercase mb-1">Tariq (Lead) - 08:35 AM</span>
+<div class="bg-surface border-r-4 border-primary p-4 shadow-brutal">
+<p class="text-lg">Forms are locked. Rebar inspection passed. Ready for pour.</p>
+</div>
+</div>
+<!-- Team Lead Message (Right aligned) - Voice Note -->
+<div class="flex flex-col items-end self-end max-w-[85%]">
+<span class="text-muted text-sm font-bold uppercase mb-1">Tariq (Lead) - 08:42 AM</span>
+<div class="bg-surface border-r-4 border-primary p-4 shadow-brutal flex items-center gap-4 w-full">
+<button class="w-16 h-16 bg-primary flex items-center justify-center border-2 border-background-dark shrink-0 focus:outline-none focus:ring-2 focus:ring-accent">
+<span class="material-symbols-outlined text-4xl text-background-dark" data-icon="play_arrow" data-weight="fill">play_arrow</span>
+</button>
+<div class="flex-1 flex items-center h-12 bg-background-dark border-2 border-[#333333] px-2 w-48 relative overflow-hidden">
+<!-- Simulated Waveform -->
+<div class="flex items-center justify-between w-full h-full gap-1 opacity-50">
+<div class="w-1 h-3 bg-muted"></div>
+<div class="w-1 h-8 bg-muted"></div>
+<div class="w-1 h-5 bg-muted"></div>
+<div class="w-1 h-10 bg-muted"></div>
+<div class="w-1 h-4 bg-muted"></div>
+<div class="w-1 h-7 bg-muted"></div>
+<div class="w-1 h-6 bg-muted"></div>
+<div class="w-1 h-9 bg-muted"></div>
+<div class="w-1 h-3 bg-muted"></div>
+<div class="w-1 h-5 bg-muted"></div>
+</div>
+<span class="absolute right-2 text-xs font-bold text-muted uppercase tracking-wider">0:12</span>
+</div>
+</div>
+</div>
+<!-- HQ Message (Left aligned) -->
+<div class="flex flex-col items-start max-w-[85%]">
+<span class="text-muted text-sm font-bold uppercase mb-1">HQ - 08:45 AM</span>
+<div class="bg-surface border-l-4 border-accent p-4 shadow-brutal-accent">
+<p class="text-lg">Copy that. Trucks 1 &amp; 2 pulling into Gate B now.</p>
+</div>
+</div>
+<!-- System Message / Date Divider -->
+<div class="flex justify-center my-4">
+<span class="bg-surface border-2 border-[#333333] px-4 py-2 text-muted text-sm font-bold uppercase">Today - New Messages</span>
+</div>
+</main>
+<!-- Fixed Bottom Input Area -->
+<footer class="fixed bottom-0 left-0 w-full h-[120px] bg-background-dark border-t-2 border-[#333333] flex items-center justify-center px-4 z-20">
+<div class="flex items-center w-full max-w-lg gap-4">
+<!-- Secondary action (Camera) -->
+<button class="w-20 h-20 bg-surface border-2 border-muted flex items-center justify-center hover:border-primary focus:outline-none transition-colors">
+<span class="material-symbols-outlined text-4xl text-text-main" data-icon="photo_camera">photo_camera</span>
+</button>
+<!-- Giant PTT Button -->
+<button class="flex-1 h-20 bg-primary border-2 border-background-dark shadow-brutal flex items-center justify-center gap-2 active:translate-y-1 active:translate-x-1 active:shadow-none focus:outline-none transition-all" id="ptt-button">
+<span class="material-symbols-outlined text-4xl text-background-dark" data-icon="mic" data-weight="fill">mic</span>
+<span class="font-display font-bold text-xl text-background-dark">HOLD TO TALK</span>
+</button>
+</div>
+</footer>
+<!-- PTT Active Overlay (Hidden by default) -->
+<div class="fixed inset-0 bg-background-dark/90 z-50 hidden flex-col items-center justify-center p-6 backdrop-blur-sm" id="ptt-overlay">
+<div class="text-center mb-12">
+<h2 class="font-display text-accent text-3xl mb-2 animate-pulse">RECORDING</h2>
+<span class="font-display text-5xl text-text-main" id="ptt-timer">00:03</span>
+</div>
+<!-- Massive circular waveform indicator -->
+<div class="w-64 h-64 rounded-full bg-accent animate-brutal-pulse flex items-center justify-center border-8 border-background-dark shadow-2xl">
+<span class="material-symbols-outlined text-background-dark" data-icon="mic" data-weight="fill" style="font-size: 100px;">mic</span>
+</div>
+<p class="font-display text-text-main text-xl mt-12 uppercase tracking-widest text-center border-2 border-surface p-4 bg-background-dark">
+    Release to send
+  </p>
+</div>
+<script>
+  // Simple interactions for PTT prototype
+  const pttBtn = document.getElementById('ptt-button');
+  const pttOverlay = document.getElementById('ptt-overlay');
+  
+  // Simulate touch hold (using mouse events for desktop viewing compatibility)
+  pttBtn.addEventListener('mousedown', startRecording);
+  pttBtn.addEventListener('touchstart', startRecording);
+  
+  window.addEventListener('mouseup', stopRecording);
+  window.addEventListener('touchend', stopRecording);
+
+  function startRecording(e) {
+    if(e.type === 'touchstart') e.preventDefault(); // prevent mouse emulation
+    pttOverlay.classList.remove('hidden');
+    pttOverlay.classList.add('flex');
+    if(navigator.vibrate) navigator.vibrate(50); // Haptic feedback if supported
+  }
+
+  function stopRecording() {
+    if(!pttOverlay.classList.contains('hidden')) {
+      pttOverlay.classList.add('hidden');
+      pttOverlay.classList.remove('flex');
+      if(navigator.vibrate) navigator.vibrate([30, 50, 30]); // Haptic bump
+    }
+  }
+</script>
+</body></html>

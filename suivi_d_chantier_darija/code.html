@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ar-MA"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Suivi d'Chantier - Chantik</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#f45d2f",
+          "background-light": "#f8f6f5",
+          "background-dark": "#0A0A0B",
+        },
+        fontFamily: {
+          "display": ["Space Grotesk", "sans-serif"]
+        },
+        borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "0px"},
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Chivo:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+  body {
+    background-color: #0A0A0B;
+    color: #F9F9FA;
+    font-family: 'Chivo', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .surface-card {
+    background-color: #18181C;
+    border: 3px solid #F9F9FA;
+  }
+  .brutal-shadow {
+    box-shadow: 6px 6px 0px 0px var(--tw-shadow-color);
+  }
+  .brutal-shadow:active {
+    box-shadow: 0px 0px 0px 0px var(--tw-shadow-color);
+    transform: translate(6px, 6px);
+  }
+  /* Pulse animation for active voice note */
+  @keyframes waveform-pulse {
+    0%, 100% { transform: scaleY(0.4); }
+    50% { transform: scaleY(1.2); }
+  }
+  .waveform-bar.active {
+    animation: waveform-pulse 0.4s infinite alternate;
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-32">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-40 bg-[#0A0A0B] border-b-4 border-[#F9F9FA] h-24 flex items-center justify-center px-4 shadow-none">
+<h1 class="text-[#F9F9FA] text-2xl font-black font-display uppercase tracking-[0.2em] truncate">IQAMAT AL ANBAR</h1>
+</header>
+<!-- Feed Container -->
+<main class="flex flex-col gap-8 p-4">
+<!-- Feed Card: Voice Note -->
+<article class="surface-card flex flex-col">
+<!-- Card Header -->
+<div class="flex items-center gap-4 p-4 border-b-2 border-[#333333]">
+<img alt="Avatar" class="w-14 h-14 border-2 border-[#F9F9FA] object-cover bg-gray-800" data-alt="Close up profile picture of a rugged Moroccan construction worker wearing a bright yellow hard hat and safety glasses, high contrast lighting, gritty realistic texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw4DCO1X7zso7zZ8a3orq0e1zLTaNxk4E86t4ev3NaYzvxCZuClon8FL4-hTbWqgDV9SFGwWHrkoQJgc3ESFFYJTI_AurwNJOB_OFF3hD4_gXXBaQilpCwr1FT31IYQTX4utBwv_EmtV2mvYb9oZ-itQBAURdluoI8NU4MWgk6yk5VTdmNf59dbwitOS65u4l29wVi5S6FreCNT2tdwdntQ0ZnSgPKkhisxutG-hRP64KpjFPU3MFe"/>
+<div class="flex-1">
+<h2 class="font-display font-bold text-xl text-[#F9F9FA] uppercase leading-none">Youssef T.</h2>
+<p class="text-[#73737A] text-xs font-black uppercase mt-1">10 MIN DABA</p>
+</div>
+<span class="material-symbols-outlined text-primary text-4xl">mic</span>
+</div>
+<!-- Voice Note Body -->
+<div class="p-6 flex items-center gap-6 bg-[#18181C]">
+<!-- Play Button -->
+<button aria-label="Play Voice Note" class="w-20 h-20 bg-primary flex items-center justify-center brutal-shadow shadow-primary transition-transform flex-shrink-0" onclick="togglePlay(this)">
+<span class="material-symbols-outlined text-[#0A0A0B] text-5xl play-icon" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<!-- Waveform Visualization -->
+<div class="flex-1 h-16 flex items-center gap-1.5 overflow-hidden" id="waveform-container">
+<div class="w-2.5 bg-[#73737A] h-4 waveform-bar"></div>
+<div class="w-2.5 bg-[#73737A] h-8 waveform-bar"></div>
+<div class="w-2.5 bg-[#73737A] h-12 waveform-bar"></div>
+<div class="w-2.5 bg-[#73737A] h-6 waveform-bar"></div>
+<div class="w-2.5 bg-[#73737A] h-10 waveform-bar"></div>
+<div class="w-2.5 bg-[#73737A] h-14 waveform-bar"></div>
+<div class="w-2.5 bg-[#73737A] h-8 waveform-bar"></div>
+<div class="w-2.5 bg-[#73737A] h-4 waveform-bar"></div>
+</div>
+<!-- Duration -->
+<span class="text-[#F9F9FA] font-display font-bold text-xl">0:12</span>
+</div>
+<!-- Caption -->
+<div class="p-4 border-t-2 border-[#333333] bg-[#0A0A0B]">
+<p class="text-[20px] font-bold text-[#F9F9FA]">Sla3 wslat l'Bab B. Rana kankhwiw fiha dba.</p>
+</div>
+</article>
+<!-- Feed Card: Photo -->
+<article class="surface-card flex flex-col">
+<!-- Card Header -->
+<div class="flex items-center gap-4 p-4 border-b-2 border-[#333333]">
+<div class="w-14 h-14 bg-primary border-2 border-[#F9F9FA] flex items-center justify-center font-display font-bold text-2xl text-[#0A0A0B]">AM</div>
+<div class="flex-1">
+<h2 class="font-display font-bold text-xl text-[#F9F9FA] uppercase leading-none">Amine M.</h2>
+<p class="text-[#73737A] text-xs font-black uppercase mt-1">45 MIN DABA</p>
+</div>
+</div>
+<!-- Photo Body -->
+<div class="w-full aspect-[4/3] bg-gray-900 border-b-2 border-[#F9F9FA] relative">
+<img alt="Site Photo" class="w-full h-full object-cover" data-alt="A wide angle shot of a messy construction site focusing on a pile of rebar and scattered concrete blocks under harsh, bright midday sunlight, casting sharp dark shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB52RHQkCJXudXLmHp8CWhxf8oYkL6TOCqbH9SiPtiRIvFkEwq-vztWDDk8GeiX5w5q0DHH_BMtp6YqEw5PVfcvAmwYvc46GcE1snpKpPCCNoEzY0yIAmXxciz0VsYSbVtiicca4BasK7Lasq-jmiCIrLm4m6PbPo6Nb4oR6Lj4tM2P-ato5c0qjoXXXjJfC2rPzQHy99pvgvDeotK9Q9RePLSi7QVoedkeGX8YEp-jxiPBUnyIW9AC"/>
+</div>
+<!-- Caption -->
+<div class="p-4 bg-[#0A0A0B]">
+<p class="text-[20px] font-bold text-[#F9F9FA]">Blassa d'Sla3 khwat. Moujouda l'Coulage d'bton ghda f'sbah.</p>
+</div>
+</article>
+<!-- Actions Menu Placeholder for Brutalist feel -->
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-[#F9F9FA] text-[#0A0A0B] font-display font-black p-4 brutal-shadow shadow-[#73737A] uppercase text-sm">Salama</button>
+<button class="bg-[#F9F9FA] text-[#0A0A0B] font-display font-black p-4 brutal-shadow shadow-[#73737A] uppercase text-sm">L'Jaw</button>
+</div>
+</main>
+<!-- Bottom Controls -->
+<div class="fixed bottom-0 left-0 w-full bg-[#0A0A0B] border-t-4 border-[#F9F9FA] p-6 flex items-center justify-between z-40">
+<div class="flex flex-col">
+<p class="text-[10px] font-black text-primary tracking-tighter mb-1">RECORDING MODE</p>
+<p class="font-display font-black text-lg text-[#F9F9FA]">WTE BACH T'SAJEL</p>
+</div>
+<div class="w-16 h-16 bg-primary border-2 border-[#F9F9FA] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#0A0A0B] text-4xl font-bold">mic</span>
+</div>
+</div>
+<!-- Sticky Mochkil FAB -->
+<button aria-label="Report Mochkil" class="fixed bottom-32 right-6 w-24 h-24 bg-[#FF2323] border-4 border-[#F9F9FA] flex items-center justify-center z-50 brutal-shadow shadow-[#FF2323] transition-transform active:scale-95">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[#F9F9FA] text-5xl font-black" style="font-variation-settings: 'wght' 900;">priority_high</span>
+<span class="text-[10px] font-black text-[#F9F9FA] mt-[-4px]">MOCHKIL</span>
+</div>
+</button>
+<script>
+    function togglePlay(btn) {
+      const icon = btn.querySelector('.play-icon');
+      const container = btn.parentElement;
+      const bars = container.querySelectorAll('.waveform-bar');
+      
+      if (icon.textContent === 'play_arrow') {
+        icon.textContent = 'pause';
+        btn.classList.replace('bg-primary', 'bg-[#E4FF00]');
+        btn.classList.replace('shadow-primary', 'shadow-[#E4FF00]');
+        bars.forEach(bar => {
+          bar.classList.replace('bg-[#73737A]', 'bg-[#E4FF00]');
+          bar.classList.add('active');
+          bar.style.animationDelay = `${Math.random() * 0.5}s`;
+        });
+      } else {
+        icon.textContent = 'play_arrow';
+        btn.classList.replace('bg-[#E4FF00]', 'bg-primary');
+        btn.classList.replace('shadow-[#E4FF00]', 'shadow-primary');
+        bars.forEach(bar => {
+          bar.classList.replace('bg-[#E4FF00]', 'bg-[#73737A]');
+          bar.classList.remove('active');
+        });
+      }
+    }
+  </script>
+</body></html>
